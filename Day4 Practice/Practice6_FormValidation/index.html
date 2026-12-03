@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0ff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #3730a3;
+        }
+
+        form {
+            background: white;
+            width: 350px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #bbb;
+        }
+
+        input:not([type="checkbox"]), select {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #5145cd;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:disabled {
+            background: gray;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+
+        #success {
+            color: green;
+            font-weight: bold;
+        }
+
+        .terms {
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Registration Form</h2>
+    <p>Enter your details to register.</p>
+
+    <form id="registerForm">
+
+        <input type="text" id="name" placeholder="Full Name">
+        <div class="error" id="nameError"></div>
+
+        <input type="email" id="email" placeholder="Email Address">
+        <div class="error" id="emailError"></div>
+
+        <input type="text" id="mobile" placeholder="Mobile Number">
+        <div class="error" id="mobileError"></div>
+
+        <input type="number" id="age" placeholder="Age">
+        <div class="error" id="ageError"></div>
+
+        <select id="course">
+            <option value="">Select Course</option>
+            <option>B.Tech</option>
+            <option>BCA</option>
+            <option>B.Sc</option>
+            <option>MCA</option>
+        </select>
+        <div class="error" id="courseError"></div>
+
+        <select id="gender">
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+        <div class="error" id="genderError"></div>
+
+        <input type="password" id="password" placeholder="Password">
+        <div class="error" id="passwordError"></div>
+
+        <input type="password" id="confirm" placeholder="Confirm Password">
+        <div class="error" id="confirmError"></div>
+
+        <p class="terms">
+            <input type="checkbox" id="terms">
+            I accept the terms and conditions
+        </p>
+        <div class="error" id="termsError"></div>
+
+        <br>
+
+        <button type="submit" id="registerBtn" disabled>
+            Register
+        </button>
+
+        <p id="success"></p>
+
+    </form>
+
+    <script>
+
+        $(document).ready(function() {
+
+            // Function to validate all fields
+            function validateForm() {
+
+                let valid = true;
+
+                let name = $("#name").val().trim();
+                let email = $("#email").val().trim();
+                let mobile = $("#mobile").val().trim();
+                let age = Number($("#age").val());
+                let course = $("#course").val();
+                let gender = $("#gender").val();
+                let password = $("#password").val();
+                let confirm = $("#confirm").val();
+
+                $(".error").text("");
+
+                // Name validation
+                if (!/^[A-Za-z ]{2,}$/.test(name)) {
+                    $("#nameError").text("Enter a valid name.");
+                    valid = false;
+                }
+
+                // Email validation
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    $("#emailError").text("Enter a valid email.");
+                    valid = false;
+                }
+
+                // Mobile validation
+                if (!/^[6-9]\d{9}$/.test(mobile)) {
+                    $("#mobileError").text("Enter a valid 10-digit mobile number.");
+                    valid = false;
+                }
+
+                // Age validation
+                if ($("#age").val() === "" ||
+                    !Number.isInteger(age) || age < 16 || age > 100) {
+                    $("#ageError").text("Age must be between 16 and 100.");
+                    valid = false;
+                }
+
+                // Course validation
+                if (course === "") {
+                    $("#courseError").text("Please select a course.");
+                    valid = false;
+                }
+
+                // Gender validation
+                if (gender === "") {
+                    $("#genderError").text("Please select gender.");
+                    valid = false;
+                }
+
+                // Password validation
+                if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!%*?&]).{8,}$/.test(password)) {
+                    $("#passwordError").text(
+                        "Use 8+ characters with uppercase, lowercase, number and special character."
+                    );
+                    valid = false;
+                }
+
+                // Confirm password validation
+                if (confirm === "" || password !== confirm) {
+                    $("#confirmError").text("Passwords do not match.");
+                    valid = false;
+                }
+
+                // Terms validation
+                if (!$("#terms").is(":checked")) {
+                    $("#termsError").text("Please accept the terms.");
+                    valid = false;
+                }
+
+                // Enable button only if everything is valid
+                $("#registerBtn").prop("disabled", !valid);
+
+                return valid;
+            }
+
+            // Validate whenever an input changes
+            $("#registerForm input, #registerForm select").on(
+                "input change",
+                validateForm
+            );
+
+            // Form submission
+            $("#registerForm").submit(function(e) {
+
+                e.preventDefault();
+
+                if (validateForm()) {
+
+                    $("#success").text("Registration Successful!");
+
+                    $("#registerForm")[0].reset();
+
+                    $("#registerBtn").prop("disabled", true);
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

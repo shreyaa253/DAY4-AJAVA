@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Traversing</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #fff0f5;
+            text-align: center;
+            padding: 30px;
+        }
+
+        #fruits {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: purple;
+        }
+
+        li {
+            padding: 10px;
+            margin: 8px;
+            background: #fce4ec;
+        }
+
+        button {
+            padding: 10px;
+            margin: 10px 5px;
+            background: purple;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="fruits">
+
+        <h2>Favourite Fruits</h2>
+
+        <ul>
+            <li>Apple</li>
+            <li id="second">Mango</li>
+            <li>Banana</li>
+            <li>Orange</li>
+        </ul>
+
+    </div>
+
+    <button id="parent">Find Parent</button>
+
+    <button id="siblings">Find Siblings</button>
+
+    <button id="children">Find Children</button>
+
+
+    <script>
+
+        $(function() {
+
+            // Find Parent
+            $("#parent").click(function() {
+                $("#second").parent().css("border", "3px solid red");
+            });
+
+            // Find Siblings
+            $("#siblings").click(function() {
+                $("#second").siblings().css("color", "blue");
+            });
+
+            // Find Children
+            $("#children").click(function() {
+                $("#fruits").children("h2").css("color", "green");
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

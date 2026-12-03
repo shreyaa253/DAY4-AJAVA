@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Connect | Student Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f6fb;
+            color: #28243c;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eeeaf5;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 700;
+            color: #6552a3;
+            letter-spacing: -0.5px;
+        }
+
+        .header-label {
+            color: #9992aa;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin: 0;
+            color: #30294a;
+        }
+
+        .welcome p {
+            color: #8c8799;
+            margin-top: 9px;
+            font-size: 14px;
+        }
+
+        .dashboard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .count-box {
+            background: #ede8fa;
+            padding: 18px 28px;
+            border-radius: 14px;
+            min-width: 180px;
+        }
+
+        .count-box h2 {
+            font-size: 30px;
+            color: #6953a5;
+            margin: 0;
+        }
+
+        .count-box p {
+            color: #81769c;
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.5fr;
+            gap: 25px;
+        }
+
+        .panel {
+            background: white;
+            padding: 27px;
+            border-radius: 16px;
+            border: 1px solid #eeeaf4;
+            box-shadow: 0 5px 22px rgba(54, 39, 88, 0.04);
+        }
+
+        .panel h2 {
+            font-size: 18px;
+            color: #39304f;
+            margin: 0 0 8px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #a19aaa;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #5e566e;
+            margin: 15px 0 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e7e2ee;
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #8a75c5;
+            box-shadow: 0 0 0 3px #f0ecfa;
+        }
+
+        button {
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #715ca8;
+            color: white;
+            font-size: 13px;
+        }
+
+        .add-btn:hover {
+            background: #574487;
+        }
+
+        .error {
+            color: #d65c70;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        #message {
+            display: none;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .directory-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .toggle-btn {
+            background: #f0ecf8;
+            color: #715ca8;
+            padding: 9px 14px;
+            font-size: 12px;
+        }
+
+        .toggle-btn:hover {
+            background: #e5def3;
+        }
+
+        .student-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 15px;
+        }
+
+        .student-card {
+            background: #fbfaff;
+            border: 1px solid #eee9f5;
+            padding: 19px;
+            border-radius: 13px;
+            transition: 0.3s;
+        }
+
+        .student-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 18px rgba(75, 55, 120, 0.08);
+        }
+
+        .avatar {
+            height: 43px;
+            width: 43px;
+            border-radius: 12px;
+            background: #e9e3f7;
+            color: #705aa6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .student-card h3 {
+            font-size: 15px;
+            margin: 15px 0 6px;
+            color: #413653;
+            overflow-wrap: anywhere;
+        }
+
+        .student-card p {
+            font-size: 12px;
+            color: #9690a2;
+            overflow-wrap: anywhere;
+        }
+
+        .student-card .student-id {
+            color: #76649e;
+            font-weight: 600;
+        }
+
+        .delete-btn {
+            background: #f9e9ed;
+            color: #c05e76;
+            padding: 8px 12px;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .delete-btn:hover {
+            background: #f4d7df;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 35px 10px;
+            color: #aaa3b5;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #aaa3b5;
+            font-size: 12px;
+        }
+
+        @media(max-width: 750px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 29px;
+            }
+
+            .container {
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Campus Connect.</div>
+    <div class="header-label">STUDENT MANAGEMENT PORTAL</div>
+</header>
+
+<div class="container">
+
+    <div class="dashboard-top">
+        <div class="welcome">
+            <h1>Student Dashboard</h1>
+            <p>Manage your student community in one place.</p>
+        </div>
+
+        <div class="count-box">
+            <h2 id="totalCount">0</h2>
+            <p>REGISTERED STUDENTS</p>
+        </div>
+    </div>
+
+    <div class="main-grid">
+
+        <!-- Registration Form -->
+
+        <div class="panel">
+
+            <h2>New Registration</h2>
+            <p class="subtitle">Add a student to your directory.</p>
+
+            <form id="studentForm">
+
+                <label>Student Name</label>
+                <input type="text" id="studentName"
+                       placeholder="Enter full name">
+
+                <div class="error" id="nameError"></div>
+
+                <label>Email Address</label>
+                <input type="email" id="studentEmail"
+                       placeholder="Enter email address">
+
+                <div class="error" id="emailError"></div>
+
+                <button type="submit" class="add-btn">
+                    Register Student
+                </button>
+
+            </form>
+
+            <div id="message"></div>
+
+        </div>
+
+        <!-- Student Directory -->
+
+        <div class="panel">
+
+            <div class="directory-header">
+                <div>
+                    <h2>Student Directory</h2>
+                    <p class="subtitle">Your registered student records.</p>
+                </div>
+
+                <button class="toggle-btn" id="toggleBtn">
+                    Hide Directory
+                </button>
+            </div>
+
+            <div id="studentList" class="student-list">
+
+                <p class="empty" id="emptyMessage">
+                    No student records available yet.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    CAMPUS CONNECT · STUDENT MANAGEMENT SYSTEM
+</footer>
+
+
+<script>
+
+$(document).ready(function() {
+
+    let count = 0;
+    let nextId = 1;
+
+    // Update student count
+    function updateCount() {
+        $("#totalCount").text(count);
+    }
+
+    // Display feedback
+    function showMessage(message, success) {
+
+        $("#message")
+            .stop(true, true)
+            .text(message)
+            .css({
+                "background": success ? "#e8f5ed" : "#fbe9ed",
+                "color": success ? "#397b54" : "#c05e76"
+            })
+            .fadeIn(300)
+            .delay(2000)
+            .fadeOut(500);
+    }
+
+    // Form submission
+    $("#studentForm").submit(function(e) {
+
+        e.preventDefault();
+
+        let name = $("#studentName").val().trim();
+        let email = $("#studentEmail").val().trim();
+
+        let valid = true;
+
+        $(".error").text("");
+
+        // Name validation
+        if (!/^[A-Za-z ]{2,}$/.test(name)) {
+            $("#nameError").text("Please enter a valid name.");
+            valid = false;
+        }
+
+        // Email validation
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            $("#emailError").text("Please enter a valid email.");
+            valid = false;
+        }
+
+        if (!valid) {
+            showMessage("Please correct the highlighted errors.", false);
+            return;
+        }
+
+        // Check duplicate email
+        let duplicate = false;
+
+        $(".student-card").each(function() {
+
+            if ($(this).find(".email").text().toLowerCase() === email.toLowerCase()) {
+                duplicate = true;
+            }
+
+        });
+
+        if (duplicate) {
+            $("#emailError").text("This email is already registered.");
+            showMessage("Student already exists.", false);
+            return;
+        }
+
+        // Create student card
+        let card = $("<div>").addClass("student-card");
+
+        let avatar = $("<div>")
+            .addClass("avatar")
+            .text(name.charAt(0).toUpperCase());
+
+        let studentName = $("<h3>").text(name);
+
+        let studentEmail = $("<p>")
+            .addClass("email")
+            .text(email);
+
+        let studentId = $("<p>")
+            .addClass("student-id")
+            .text("Student ID: CC" + String(nextId++).padStart(3, "0"));
+
+        let deleteBtn = $("<button>")
+            .addClass("delete-btn")
+            .text("Remove Student");
+
+        card.append(avatar, studentName, studentEmail, studentId, deleteBtn);
+
+        $("#emptyMessage").remove();
+
+        $("#studentList").append(card);
+
+        card.hide().slideDown(500);
+
+        count++;
+        updateCount();
+
+        showMessage("Student registered successfully!", true);
+
+        $("#studentForm")[0].reset();
+
+    });
+
+
+    // Delete student using DOM traversing
+    $("#studentList").on("click", ".delete-btn", function() {
+
+        let card = $(this).closest(".student-card");
+
+        card.slideUp(400, function() {
+
+            $(this).remove();
+
+            count--;
+            updateCount();
+
+            if (count === 0) {
+                $("#studentList").append(
+                    '<p class="empty" id="emptyMessage">No student records available yet.</p>'
+                );
+            }
+
+            showMessage("Student record removed successfully!", true);
+
+        });
+
+    });
+
+
+    // Hide and show directory
+    $("#toggleBtn").click(function() {
+
+        $("#studentList").slideToggle(500);
+
+        if ($(this).text() === "Hide Directory") {
+            $(this).text("Show Directory");
+        } else {
+            $(this).text("Hide Directory");
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
